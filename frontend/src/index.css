@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 50%, #0f172a 100%);
+}
+
+.score-ring {
+  background: conic-gradient(from 0deg, #3b82f6 calc(var(--score) * 3.6deg), rgba(255,255,255,0.1) 0);
+  border-radius: 50%;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-deep: #060c18;
+  --bg-panel: #0a1628;
+  --bg-surface: #0f1f3d;
+  --border: rgba(59,130,246,0.18);
+  --border-hover: rgba(59,130,246,0.45);
+  --blue: #3b82f6;
+  --blue-light: #60a5fa;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Circuit grid background ───────────────────── */
+.page-bg {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 40%, rgba(59,130,246,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 65%, rgba(16,185,129,0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at 55% 10%, rgba(139,92,246,0.06) 0%, transparent 35%),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 59px, rgba(59,130,246,0.05) 59px, rgba(59,130,246,0.05) 60px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 59px, rgba(59,130,246,0.05) 59px, rgba(59,130,246,0.05) 60px),
+    var(--bg-deep);
+}
+
+/* ── Glass card ─────────────────────────────────── */
+.glass-card {
+  background: rgba(10,22,40,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* ── Animations ─────────────────────────────────── */
+@keyframes floatUp   { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn    { from { opacity:0; } to { opacity:1; } }
+@keyframes nodeGlow  { from { opacity:0.2; box-shadow:0 0 0px #3b82f6; } to { opacity:1; box-shadow:0 0 8px #3b82f6, 0 0 20px rgba(59,130,246,0.4); } }
+@keyframes pulse     { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+@keyframes slideIn   { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:translateX(0); } }
+@keyframes scanline  { from { transform:translateY(-100%); } to { transform:translateY(100vh); } }
+@keyframes orbit     { from { transform:rotate(0deg) translateX(6px) rotate(0deg); } to { transform:rotate(360deg) translateX(6px) rotate(-360deg); } }
+@keyframes barGrow   { from { width:0; } to { width:var(--bar-w); } }
+@keyframes countUp   { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(59,130,246,0.55); }
+
+/* ── Input placeholder ─────────────────────────── */
+input::placeholder, textarea::placeholder { color: #3d5070; }
+select option { background: #0a1628; color: var(--text); }
